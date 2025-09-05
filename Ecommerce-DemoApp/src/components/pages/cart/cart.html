@@ -1,0 +1,10 @@
+<div class="p-6 flex-col flex gap-4 items-center">
+    <h2>Shopping Card</h2>
+    @if( cartService.cart().length===0){
+    <span class="text-gray-500">Your cart is empty</span>
+    }
+    @for (item of cartService.cart(); track item.id) {
+    <app-cart-item [item]="item" />
+    }
+    <app-order-summary/>
+</div>
